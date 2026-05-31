@@ -1,0 +1,16 @@
+{
+  "name": "community-forum-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=web\" \"npm run start:dev --workspace=api\" \"npm run start:dev --workspace=ws\"",
+    "build": "concurrently \"npm run build --workspace=web\" \"npm run build --workspace=api\"",
+    "start": "concurrently \"npm run start --workspace=web\" \"npm run start --workspace=api\" \"npm run start --workspace=ws\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

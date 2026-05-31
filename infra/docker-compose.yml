@@ -1,0 +1,34 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: community-postgres
+    environment:
+      POSTGRES_USER: forum_admin
+      POSTGRES_PASSWORD: enterprise_password_2026
+      POSTGRES_DB: main_community_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: community-redis
+    ports:
+      - "6379:6379"
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.6
+    container_name: community-search
+    environment:
+      - MEILI_MASTER_KEY=secure_meili_master_key_2026
+      - MEILI_NO_ANALYTICS=true
+    ports:
+      - "7700:7700"
+    volumes:
+      - meilidata:/meili_data
+
+volumes:
+  pgdata:
+  meilidata:
